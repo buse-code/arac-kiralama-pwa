@@ -1,4 +1,4 @@
-﻿const pool = require('../config/db');
+const pool = require('../config/db');
 
 async function getAllVehicles(req, res, next) {
   try {
@@ -14,7 +14,7 @@ async function getAllVehicles(req, res, next) {
 
     if (search) {
       conditions.push('(v.plate LIKE ? OR v.brand LIKE ? OR v.model LIKE ?)');
-      const likeTerm = %%;
+      const likeTerm = '%' + search + '%';
       params.push(likeTerm, likeTerm, likeTerm);
     }
 
@@ -28,22 +28,16 @@ async function getAllVehicles(req, res, next) {
       params.push(status);
     }
 
-    const whereClause = conditions.length > 0 ? WHERE  : '';
+    const whereClause = conditions.length > 0 ? 'WHERE ' + conditions.join(' AND ') : '';
 
     const [countRows] = await pool.execute(
-      SELECT COUNT(*) AS total FROM vehicles v ,
+      'SELECT COUNT(*) AS total FROM vehicles v ' + whereClause,
       params
     );
     const total = countRows[0].total;
 
     const [rows] = await pool.execute(
-      SELECT v.id, v.branch_id, b.name AS branch_name, b.city AS branch_city,
-              v.plate, v.brand, v.model, v.year, v.daily_rate, v.status, v.created_at
-       FROM vehicles v
-       JOIN branches b ON v.branch_id = b.id
-       
-       ORDER BY v.id DESC
-       LIMIT ? OFFSET ?,
+      'SELECT v.id, v.branch_id, b.name AS branch_name, b.city AS branch_city, v.plate, v.brand, v.model, v.year, v.daily_rate, v.status, v.created_at FROM vehicles v JOIN branches b ON v.branch_id = b.id ' + whereClause + ' ORDER BY v.id DESC LIMIT ? OFFSET ?',
       [...params, limit, offset]
     );
 
@@ -69,11 +63,7 @@ async function getVehicleById(req, res, next) {
     }
 
     const [rows] = await pool.execute(
-      SELECT v.id, v.branch_id, b.name AS branch_name, b.city AS branch_city, b.address AS branch_address,
-              v.plate, v.brand, v.model, v.year, v.daily_rate, v.status, v.created_at
-       FROM vehicles v
-       JOIN branches b ON v.branch_id = b.id
-       WHERE v.id = ?,
+      'SELECT v.id, v.branch_id, b.name AS branch_name, b.city AS branch_city, b.address AS branch_address, v.plate, v.brand, v.model, v.year, v.daily_rate, v.status, v.created_at FROM vehicles v JOIN branches b ON v.branch_id = b.id WHERE v.id = ?',
       [id]
     );
 
@@ -103,8 +93,7 @@ async function createVehicle(req, res, next) {
     }
 
     const [result] = await pool.execute(
-      INSERT INTO vehicles (branch_id, plate, brand, model, year, daily_rate, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?),
+      'INSERT INTO vehicles (branch_id, plate, brand, model, year, daily_rate, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
       [Number(branch_id), normalizedPlate, brand.trim(), model.trim(), Number(year), Number(daily_rate), status]
     );
 
@@ -137,9 +126,7 @@ async function updateVehicle(req, res, next) {
     const nextStatus = req.body.status !== undefined ? req.body.status : current.status;
 
     await pool.execute(
-      UPDATE vehicles
-       SET branch_id = ?, plate = ?, brand = ?, model = ?, year = ?, daily_rate = ?, status = ?
-       WHERE id = ?,
+      'UPDATE vehicles SET branch_id = ?, plate = ?, brand = ?, model = ?, year = ?, daily_rate = ?, status = ? WHERE id = ?',
       [nextBranchId, nextPlate, nextBrand, nextModel, nextYear, nextDailyRate, nextStatus, id]
     );
 

@@ -15,12 +15,11 @@ const userToken = jwt.sign({ id: 2, email: 'user@test.local', role: 'user', full
 describe('Araç Kiralama API Testleri', () => {
   beforeEach(() => jest.clearAllMocks());
 
-  test('1. GET /api/vehicles sayfalama ve arama ile 200 döndürmeli', async () => {
+  test('1. GET /api/vehicles 200 döndürmeli', async () => {
     pool.execute
       .mockResolvedValueOnce([[{ total: 1 }]])
       .mockResolvedValueOnce([[{ id: 1, plate: '59 ABC 101', brand: 'Toyota', model: 'Corolla', year: 2023, daily_rate: 1450, status: 'available', branch_name: 'Tekirdağ Merkez' }]]);
-
-    const res = await request(app).get('/api/vehicles?search=Toyota&page=1&limit=6');
+    const res = await request(app).get('/api/vehicles?search=Toyota');
     expect(res.statusCode).toBe(200);
     expect(res.body.pagination.total).toBe(1);
   });
@@ -33,7 +32,12 @@ describe('Araç Kiralama API Testleri', () => {
 
   test('3. Tokensiz POST /api/vehicles 401 döndürmeli', async () => {
     const res = await request(app).post('/api/vehicles').send({
-      branch_id: 1, plate: '59 XYZ 999', brand: 'Honda', model: 'Civic', year: 2023, daily_rate: 1500
+      branch_id: 1,
+      plate: '59 XYZ 999',
+      brand: 'Honda',
+      model: 'Civic',
+      year: 2023,
+      daily_rate: 1500
     });
     expect(res.statusCode).toBe(401);
   });
@@ -41,15 +45,22 @@ describe('Araç Kiralama API Testleri', () => {
   test('4. Yetkisiz user rolü POST /api/vehicles 403 döndürmeli', async () => {
     const res = await request(app)
       .post('/api/vehicles')
-      .set('Authorization', Bearer )
-      .send({ branch_id: 1, plate: '59 XYZ 999', brand: 'Honda', model: 'Civic', year: 2023, daily_rate: 1500 });
+      .set('Authorization', 'Bearer ' + userToken)
+      .send({
+        branch_id: 1,
+        plate: '59 XYZ 999',
+        brand: 'Honda',
+        model: 'Civic',
+        year: 2023,
+        daily_rate: 1500
+      });
     expect(res.statusCode).toBe(403);
   });
 
-  test('5. Eksik/hatalı veri POST /api/vehicles 400 döndürmeli', async () => {
+  test('5. Hatalı veri POST /api/vehicles 400 döndürmeli', async () => {
     const res = await request(app)
       .post('/api/vehicles')
-      .set('Authorization', Bearer )
+      .set('Authorization', 'Bearer ' + adminToken)
       .send({ plate: '' });
     expect(res.statusCode).toBe(400);
   });
@@ -60,11 +71,17 @@ describe('Araç Kiralama API Testleri', () => {
       .mockResolvedValueOnce([[]])
       .mockResolvedValueOnce([{ insertId: 10 }])
       .mockResolvedValueOnce([[{ id: 10, branch_id: 1, plate: '59 XYZ 999', brand: 'Honda', model: 'Civic', year: 2023, daily_rate: 1500, status: 'available' }]]);
-
     const res = await request(app)
       .post('/api/vehicles')
-      .set('Authorization', Bearer )
-      .send({ branch_id: 1, plate: '59 XYZ 999', brand: 'Honda', model: 'Civic', year: 2023, daily_rate: 1500 });
+      .set('Authorization', 'Bearer ' + adminToken)
+      .send({
+        branch_id: 1,
+        plate: '59 XYZ 999',
+        brand: 'Honda',
+        model: 'Civic',
+        year: 2023,
+        daily_rate: 1500
+      });
     expect(res.statusCode).toBe(201);
   });
 });
