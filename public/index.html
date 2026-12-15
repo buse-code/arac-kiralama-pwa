@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <title>Araç Listesi - Araç Kiralama Sistemi</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div id="offlineBanner" class="offline-banner">Çevrimdışı moddasınız: Önbellekteki son araç listesi görüntüleniyor.</div>
+    <section class="card">
+      <h1 style="font-size:1.35rem;margin-bottom:1rem;">Araç Filosu ve Kiralama Listesi</h1>
+      <form id="filterForm" class="filters">
+        <input type="search" id="searchInput" placeholder="Plaka, marka veya model ara..." aria-label="Arama" />
+        <select id="branchSelect" aria-label="Şube Filtresi">
+          <option value="">Tüm Şubeler</option>
+        </select>
+        <select id="statusSelect" aria-label="Durum Filtresi">
+          <option value="">Tüm Durumlar</option>
+          <option value="available">Müsait</option>
+          <option value="rented">Kirada</option>
+          <option value="maintenance">Bakımda</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filtrele</button>
+      </form>
+      <div id="feedbackBox"></div>
+      <div id="vehicleGrid" class="grid"></div>
+      <div class="pagination">
+        <button type="button" id="prevPageBtn" class="btn btn-outline">Önceki</button>
+        <span id="pageInfo" class="meta" style="margin:0;">Sayfa 1 / 1</span>
+        <button type="button" id="nextPageBtn" class="btn btn-outline">Sonraki</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">BMB315 Web Programlama Dönem Ödevi — Araç Kiralama Sistemi PWA</footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/list.js"></script>
+</body>
+</html>
