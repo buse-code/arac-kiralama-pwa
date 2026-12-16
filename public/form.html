@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <title>Araç Ekle / Düzenle - Araç Kiralama Sistemi</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card" style="max-width:640px;margin:2rem auto;">
+      <h1 id="formTitle" style="font-size:1.35rem;margin-bottom:1rem;">Araç Ekle / Düzenle</h1>
+      <form id="vehicleForm">
+        <div class="form-group">
+          <label for="plateInput">Plaka</label>
+          <input type="text" id="plateInput" required placeholder="59 ABC 123" />
+        </div>
+        <div class="form-group">
+          <label for="brandInput">Marka</label>
+          <input type="text" id="brandInput" required placeholder="Toyota" />
+        </div>
+        <div class="form-group">
+          <label for="modelInput">Model</label>
+          <input type="text" id="modelInput" required placeholder="Corolla" />
+        </div>
+        <div class="form-group">
+          <label for="yearInput">Model Yılı</label>
+          <input type="number" id="yearInput" min="1990" max="2027" required placeholder="2023" />
+        </div>
+        <div class="form-group">
+          <label for="rateInput">Günlük Ücret (TL)</label>
+          <input type="number" id="rateInput" min="1" step="0.01" required placeholder="1500" />
+        </div>
+        <div class="form-group">
+          <label for="statusInput">Durum</label>
+          <select id="statusInput">
+            <option value="available">Müsait</option>
+            <option value="rented">Kirada</option>
+            <option value="maintenance">Bakımda</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+          <a href="/index.html" class="btn btn-outline">İptal</a>
+        </div>
+      </form>
+      <div id="formFeedback" style="margin-top:1rem;"></div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/form.js"></script>
+</body>
+</html>
