@@ -1,1 +1,25 @@
-{"name":"Araç Kiralama Sistemi PWA","short_name":"AraçKiralama","description":"Şube bazlı araç kiralama ve çevrimdışı araç listesi görüntüleme uygulaması","start_url":"/index.html","scope":"/","display":"standalone","background_color":"#f4f6f9","theme_color":"#0f4c81","orientation":"portrait-primary","icons":[{"src":"/icons/icon-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"},{"src":"/icons/icon-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "BMB315 Araç Kiralama Sistemi",
+  "short_name": "AraçKiralama",
+  "description": "Araç filosu listeleme, detay görüntüleme ve kiralama PWA uygulaması",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f4c81",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
