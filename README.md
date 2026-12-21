@@ -22,4 +22,4 @@ BMB315 dersi kapsamında geliştirilen Node.js/Express REST API, MySQL veri katm
 - Giriş/kayıt ekranı
 
 ## Yapay Zekâ Kullanım Açıklaması
-Geliştirme, test düzenleme, dokümantasyon ve hata ayıklama süreçlerinde yapay zekâ destekli araçlardan (Gemini) yararlanılmıştır; üretilen çıktılar yerel ortamda kontrol edilip test edilmiştir.
+Geliştirme, test düzenleme, dokümantasyon ve hata ayıklama süreçlerinde yapay zekâ destekli araçlardan (Gemini,ChatGPT) yararlanılmıştır, üretilen çıktılar yerel ortamda kontrol edilip test edilmiştir.
