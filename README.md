@@ -1,3 +1,7 @@
+Hazırlayan: Buse Yeniyurt
+Öğrenci No: 1230606001
+Ders: BMB315 — Araç Kiralama Sistemi (PWA)
+Depo: https://github.com/buse-code/arac-kiralama-pwa
 # Araç Kiralama Sistemi (PWA) — BMB315
 
 BMB315 dersi kapsamında geliştirilen Node.js/Express REST API, MySQL veri katmanı ve çevrimdışı destekli PWA uygulaması.
